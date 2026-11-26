@@ -8,9 +8,13 @@ use App\Http\Controllers\Pelanggan\PengumumanController;
 use App\Http\Controllers\Pelanggan\ReservasiController;
 use App\Http\Controllers\Admin;
 use App\Models\Perawatan;
+use App\Models\Pengumuman;
 
 Route::get('/', function () {
-    return view('welcome', ['perawatan' => Perawatan::orderBy('nama')->get()]);
+    return view('welcome', [
+        'perawatan' => Perawatan::orderBy('nama')->get(),
+        'pengumuman' => Pengumuman::latest()->take(3)->get(),
+    ]);
 });
 
 Route::get('/status-pendaftaran', [StatusPendaftaranController::class, 'index'])
