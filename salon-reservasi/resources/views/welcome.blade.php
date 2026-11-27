@@ -157,6 +157,7 @@
                                      class="w-full h-full object-cover">
                             </div>
                         @endif
+                        <x-video-pengumuman :p="$p" />
                         <div class="text-xs uppercase tracking-[.2em] text-neutral-400">
                             {{ $p->created_at->format('d M Y') }}
                         </div>

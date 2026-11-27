@@ -11,22 +11,10 @@
 
                 @if ($p->gambar)
                     <img src="{{ asset('storage/'.$p->gambar) }}" alt="{{ $p->judul }}"
-                         class="mb-3 rounded max-h-64">
+                        class="mb-3 rounded max-h-64 w-auto">
                 @endif
 
-                @if ($p->embed_url)
-                    <div class="aspect-video mb-3">
-                        <iframe src="{{ $p->embed_url }}" class="w-full h-full rounded"
-                                loading="lazy" allowfullscreen></iframe>
-                    </div>
-                @elseif ($p->is_file_video)
-                    <video controls class="mb-3 rounded w-full max-h-96">
-                        <source src="{{ $p->video_url }}">
-                    </video>
-                @elseif ($p->video_url)
-                    <a href="{{ $p->video_url }}" target="_blank" rel="noopener"
-                    class="underline text-blue-600 text-sm">Tonton video</a>
-                @endif
+                <x-video-pengumuman :p="$p" />
 
                 <p class="text-sm text-gray-700 whitespace-pre-line">{{ $p->isi }}</p>
             </div>
