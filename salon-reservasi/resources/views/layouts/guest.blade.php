@@ -20,5 +20,6 @@
             {{ $slot }}
         </div>
     </div>
+    <x-notifikasi />
 </body>
 </html>

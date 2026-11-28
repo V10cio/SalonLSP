@@ -25,14 +25,20 @@ class PengumumanController extends Controller
     {
         $data = $this->validasi($request);
 
-        if ($request->hasFile('gambar')) {
-            $data['gambar'] = $request->file('gambar')->store('pengumuman', 'public');
+        try {
+            if ($request->hasFile('gambar')) {
+                $data['gambar'] = $request->file('gambar')->store('pengumuman', 'public');
+            }
+
+            Pengumuman::create($data);
+        } catch (\Throwable $e) {
+            report($e);
+
+            return back()->withInput()->with('error', 'Pengumuman gagal disimpan. Silakan coba lagi.');
         }
 
-        Pengumuman::create($data);
-
         return redirect()->route('admin.pengumuman.index')
-            ->with('success', 'Pengumuman berhasil ditambahkan.');
+            ->with('success', "Pengumuman \"{$data['judul']}\" berhasil ditambahkan.");
     }
 
     public function edit(Pengumuman $pengumuman)
@@ -44,29 +50,43 @@ class PengumumanController extends Controller
     {
         $data = $this->validasi($request);
 
-        if ($request->hasFile('gambar')) {
-            if ($pengumuman->gambar) {
-                Storage::disk('public')->delete($pengumuman->gambar);
+        try {
+            if ($request->hasFile('gambar')) {
+                if ($pengumuman->gambar) {
+                    Storage::disk('public')->delete($pengumuman->gambar);
+                }
+                $data['gambar'] = $request->file('gambar')->store('pengumuman', 'public');
             }
-            $data['gambar'] = $request->file('gambar')->store('pengumuman', 'public');
+
+            $pengumuman->update($data);
+        } catch (\Throwable $e) {
+            report($e);
+
+            return back()->withInput()->with('error', 'Pengumuman gagal diubah. Silakan coba lagi.');
         }
 
-        $pengumuman->update($data);
-
         return redirect()->route('admin.pengumuman.index')
-            ->with('success', 'Pengumuman berhasil diubah.');
+            ->with('success', "Pengumuman \"{$data['judul']}\" berhasil diubah.");
     }
 
     public function destroy(Pengumuman $pengumuman)
     {
-        if ($pengumuman->gambar) {
-            Storage::disk('public')->delete($pengumuman->gambar);
+        $judul = $pengumuman->judul;
+
+        try {
+            if ($pengumuman->gambar) {
+                Storage::disk('public')->delete($pengumuman->gambar);
+            }
+
+            $pengumuman->delete();
+        } catch (\Throwable $e) {
+            report($e);
+
+            return back()->with('error', "Pengumuman \"{$judul}\" gagal dihapus. Silakan coba lagi.");
         }
 
-        $pengumuman->delete();
-
         return redirect()->route('admin.pengumuman.index')
-            ->with('success', 'Pengumuman berhasil dihapus.');
+            ->with('success', "Pengumuman \"{$judul}\" berhasil dihapus.");
     }
 
     private function validasi(Request $request): array
@@ -76,6 +96,15 @@ class PengumumanController extends Controller
             'isi' => ['required', 'string'],
             'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'video_url' => ['nullable', 'url', 'max:255'],
+        ], [
+            'judul.required' => 'Judul pengumuman wajib diisi.',
+            'judul.max' => 'Judul maksimal 255 karakter.',
+            'isi.required' => 'Isi pengumuman wajib diisi.',
+            'gambar.image' => 'File gambar tidak valid.',
+            'gambar.mimes' => 'Format gambar harus JPG, PNG, atau WEBP.',
+            'gambar.max' => 'Ukuran gambar maksimal 2 MB.',
+            'gambar.uploaded' => 'Unggahan gambar gagal. Ukuran file kemungkinan melebihi batas server.',
+            'video_url.url' => 'Link video tidak valid. Awali dengan https://',
         ]);
     }
 }

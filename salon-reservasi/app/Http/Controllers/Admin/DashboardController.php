@@ -19,4 +19,13 @@ class DashboardController extends Controller
             'totalPengumuman' => Pengumuman::count(),
         ]);
     }
+
+    public function notifikasi()
+    {
+        return response()->json([
+            'admin.akun.index' => User::where('role', 'pelanggan')->where('status_akun', 'menunggu')->count(),
+            'admin.reservasi.index' => Reservasi::where('status', 'menunggu')->count(),
+            'admin.pembayaran.index' => Pembayaran::where('status', 'menunggu')->count(),
+        ]);
+    }
 }

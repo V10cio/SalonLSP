@@ -44,6 +44,7 @@
                                     <a class="underline text-blue-600"
                                        href="{{ route('pelanggan.pembayaran.create', $r) }}">Konfirmasi Pembayaran</a>
                                 @endif
+                                <x-tombol-wa label="Kabari Admin" :url="\App\Support\WhatsApp::keAdmin('Halo Admin '.config('app.name').', saya '.auth()->user()->name.' ingin menanyakan reservasi '.$r->perawatan->nama.' pada '.\Carbon\Carbon::parse($r->tanggal)->format('d-m-Y').' pukul '.substr($r->jam, 0, 5).'.')" />
                             </td>
                         </tr>
                     @empty

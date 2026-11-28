@@ -220,5 +220,6 @@
             &copy; {{ date('Y') }} {{ config('app.name') }}
         </div>
     </footer>
+    <x-notifikasi />
 </body>
 </html>

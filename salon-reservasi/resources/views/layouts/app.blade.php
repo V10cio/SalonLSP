@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
+    @if (auth()->check() && auth()->user()->role === 'admin')
+    <meta name="admin-notifikasi-url" content="{{ route('admin.notifikasi') }}">
+    @endif
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -26,5 +29,6 @@
 
         <main>{{ $slot }}</main>
     </div>
+    <x-notifikasi />
 </body>
 </html>

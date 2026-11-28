@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use App\Support\WhatsApp;
 
 class RegisteredUserController extends Controller
 {
@@ -31,9 +32,19 @@ class RegisteredUserController extends Controller
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
-            'no_hp' => ['required', 'string', 'max:20'],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
+            'no_hp' => ['required', 'string', 'regex:/^(\+62|62|0)8[0-9]{8,12}$/'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+        ], [
+            'name.required' => 'Nama lengkap wajib diisi.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.unique' => 'Email ini sudah terdaftar. Silakan login atau gunakan email lain.',
+            'no_hp.required' => 'Nomor HP wajib diisi.',
+            'no_hp.regex' => 'Format nomor HP tidak valid. Contoh: 081234567890.',
+            'password.required' => 'Password wajib diisi.',
+            'password.confirmed' => 'Konfirmasi password tidak sama.',
+            'password.min' => 'Password minimal 8 karakter.',
         ]);
 
         $user = User::create([
@@ -47,7 +58,24 @@ class RegisteredUserController extends Controller
 
         event(new Registered($user));
 
-        return redirect()->route('status-pendaftaran', ['email' => $user->email])
-            ->with('success', 'Pendaftaran berhasil. Mohon tunggu verifikasi dari admin.');
+        $pesanWa = 'Halo Admin ' . config('app.name') . ",\n\n" .
+            "Saya baru mendaftar akun:\n" .
+            "• Nama: {$user->name}\n" .
+            "• Email: {$user->email}\n" .
+            "• No. HP: {$user->no_hp}\n\n" .
+            'Mohon akun saya diverifikasi. Terima kasih.';
+
+        $wa = WhatsApp::notif(
+            'Pendaftaran berhasil',
+            'Agar akun cepat diverifikasi, kirim pesan konfirmasi ke admin lewat WhatsApp.',
+            WhatsApp::keAdmin($pesanWa),
+            'Kirim ke Admin via WhatsApp'
+        );
+
+        $redirect = redirect()->route('status-pendaftaran', ['email' => $user->email]);
+
+        return $wa
+            ? $redirect->with('wa', $wa)
+            : $redirect->with('success', 'Pendaftaran berhasil. Mohon tunggu verifikasi dari admin.');
     }
 }

@@ -32,6 +32,7 @@
                                 @if ($r->status === 'menunggu')
                                     <x-verify-buttons :action="route('admin.reservasi.update', $r)" />
                                 @endif
+                                <x-tombol-wa :url="\App\Support\WhatsApp::link($r->user->no_hp, 'Halo '.$r->user->name.', kami dari '.config('app.name').' terkait reservasi '.$r->perawatan->nama.' pada '.\Carbon\Carbon::parse($r->tanggal)->format('d-m-Y').' pukul '.substr($r->jam, 0, 5).'.')" />
                             </td>
                         </tr>
                     @empty

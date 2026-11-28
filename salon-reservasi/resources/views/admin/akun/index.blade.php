@@ -30,6 +30,7 @@
                                 @if ($a->status_akun === 'menunggu')
                                     <x-verify-buttons :action="route('admin.akun.update', $a)" />
                                 @endif
+                                <x-tombol-wa :url="\App\Support\WhatsApp::link($a->no_hp, 'Halo '.$a->name.', kami dari '.config('app.name').' terkait akun Anda.')" />
                             </td>
                         </tr>
                     @empty

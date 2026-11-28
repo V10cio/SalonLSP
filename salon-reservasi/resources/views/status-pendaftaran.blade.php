@@ -1,12 +1,6 @@
 <x-guest-layout>
     <h1 class="text-xl font-semibold mb-4">Cek Status Pendaftaran</h1>
 
-    @if (session('success'))
-        <div class="mb-4 p-3 rounded bg-green-100 text-green-800 text-sm">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <form method="GET" action="{{ route('status-pendaftaran') }}">
         <x-input-label for="email" value="Email yang didaftarkan" />
         <x-text-input id="email" class="block mt-1 w-full" type="email" name="email"

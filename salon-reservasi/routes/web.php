@@ -9,6 +9,7 @@ use App\Http\Controllers\Pelanggan\ReservasiController;
 use App\Http\Controllers\Admin;
 use App\Models\Perawatan;
 use App\Models\Pengumuman;
+use App\Http\Controllers\Pelanggan\DashboardController as PelangganDashboardController;
 
 Route::get('/', function () {
     return view('welcome', [
@@ -23,6 +24,8 @@ Route::get('/status-pendaftaran', [StatusPendaftaranController::class, 'index'])
 Route::middleware('auth')->group(function () {
     // Redirect sesuai role setelah login
     Route::get('/dashboard', function () {
+        session()->reflash();
+
         return auth()->user()->isAdmin()
             ? redirect()->route('admin.dashboard')
             : redirect()->route('pelanggan.dashboard');
@@ -43,10 +46,11 @@ Route::middleware('auth')->group(function () {
         Route::resource('pengumuman', Admin\PengumumanController::class)
             ->except('show')
             ->parameters(['pengumuman' => 'pengumuman']);
+        Route::get('/notifikasi', [Admin\DashboardController::class, 'notifikasi'])->name('notifikasi');
     });
 
     Route::middleware('role:pelanggan')->prefix('pelanggan')->name('pelanggan.')->group(function () {
-        Route::get('/dashboard', fn () => view('pelanggan.dashboard'))->name('dashboard');
+        Route::get('/dashboard', [PelangganDashboardController::class, 'index'])->name('dashboard');
 
         Route::get('/reservasi', [ReservasiController::class, 'index'])->name('reservasi.index');
         Route::get('/reservasi/buat', [ReservasiController::class, 'create'])->name('reservasi.create');
