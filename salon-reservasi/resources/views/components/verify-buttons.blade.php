@@ -1,10 +1,10 @@
 @props(['action'])
 
-<form method="POST" action="{{ $action }}" class="inline-flex gap-1">
+<form method="POST" action="{{ $action }}" class="inline-flex gap-2">
     @csrf
     @method('PATCH')
     <button type="submit" name="status" value="diterima" data-confirm="Terima data ini?"
-            class="px-2 py-1 bg-green-600 text-white rounded text-xs">Terima</button>
+            class="lux-btn lux-btn-xs">Terima</button>
     <button type="submit" name="status" value="ditolak" data-confirm="Tolak data ini?"
-            class="px-2 py-1 bg-red-600 text-white rounded text-xs">Tolak</button>
+            class="lux-btn-danger lux-btn-xs">Tolak</button>
 </form>

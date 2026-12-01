@@ -12,7 +12,7 @@ class ReservasiController extends Controller
 {
     public function index()
     {
-        $reservasi = Reservasi::with(['user', 'perawatan'])
+        $reservasi = Reservasi::with(['user', 'perawatan', 'pembayaran'])
             ->orderByRaw("FIELD(status, 'menunggu', 'diterima', 'ditolak')")
             ->latest()
             ->get();

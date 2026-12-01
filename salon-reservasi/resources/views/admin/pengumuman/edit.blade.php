@@ -1,11 +1,11 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Ubah Pengumuman</h2>
+        <h2>Ubah Pengumuman</h2>
     </x-slot>
 
-    <div class="py-8 max-w-2xl mx-auto sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <form method="POST" action="{{ route('admin.pengumuman.update', $pengumuman) }}" enctype="multipart/form-data"
-              class="bg-white p-6 shadow rounded space-y-4">
+              class="grid lg:grid-cols-3 gap-6">
             @method('PUT')
             @include('admin.pengumuman._form', ['pengumuman' => $pengumuman])
         </form>

@@ -156,3 +156,59 @@ input, select, textarea { border-radius: 0 !important; }
 @media (prefers-reduced-motion: reduce) {
     .lux-hero-bg, .lux-glow, .lux-ph, .lux-ph-icon { animation: none; }
 }
+/* ===== Penyeragaman halaman lama (admin dan lainnya) ===== */
+.shadow { box-shadow: none !important; border: 1px solid var(--lux-line); }
+.rounded, .rounded-md, .rounded-lg { border-radius: 0 !important; }
+
+thead th {
+    font-size: .68rem;
+    font-weight: 400 !important;
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    color: #777;
+    white-space: nowrap;
+}
+thead.bg-gray-50 { background: var(--lux-cream); }
+tbody tr { transition: background .2s; }
+tbody tr:hover { background: #fbf9f6; }
+
+.bg-gray-800 { background-color: #111 !important; }
+a.bg-gray-800, button.bg-gray-800 {
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    font-size: .7rem !important;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--lux-gold) !important;
+    box-shadow: 0 0 0 1px var(--lux-gold) !important;
+    outline: none;
+}
+
+.lux-btn-sm { padding: .6rem 1.1rem; }
+
+/* ===== Tombol dan elemen admin ===== */
+.lux-btn-outline,
+.lux-btn-danger,
+.lux-btn-wa {
+    display: inline-block;
+    padding: .6rem 1.1rem;
+    border: 1px solid var(--lux-ink);
+    background: transparent;
+    color: var(--lux-ink);
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    line-height: 1.2;
+    transition: background .3s, color .3s, border-color .3s;
+    cursor: pointer;
+}
+.lux-btn-outline:hover { background: var(--lux-ink); color: #fff; }
+
+.lux-btn-danger { border-color: #b91c1c; color: #b91c1c; }
+.lux-btn-danger:hover { background: #b91c1c; color: #fff; }
+
+.lux-btn-wa { border-color: #25D366; background: #25D366; color: #fff; }
+.lux-btn-wa:hover { background: transparent; color: #128c4a; }
+
+.lux-btn-xs { padding: .5rem .85rem !important; font-size: .64rem !important; }
