@@ -90,13 +90,10 @@ Dibuat untuk memenuhi tugas **Uji Kompetensi Web Developer (Skema LSP)**.
 |---|---|
 | ![Verifikasi Reservasi](docs/screenshots/12-verifikasi-reservasi.png) | ![Verifikasi Pembayaran](docs/screenshots/13-verifikasi-pembayaran.png) |
 
-| Kelola Pengumuman | Halaman Error Kustom (403) |
+| Kelola Pengumuman | Halaman Error Kustom (404) |
 |---|---|
-| ![Kelola Pengumuman](docs/screenshots/14-kelola-pengumuman.png) | ![Error 403](docs/screenshots/16-error-403.png) |
+| ![Kelola Pengumuman](docs/screenshots/14-kelola-pengumuman.png) | ![Error 404](docs/screenshots/16-error-404.png) |
 
-### Demo Singkat
-
-![Demo Aplikasi](docs/demo.gif)
 
 ## Fitur
 
