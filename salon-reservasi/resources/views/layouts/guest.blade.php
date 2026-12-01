@@ -9,14 +9,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-
+    @if (request()->routeIs('status-pendaftaran') && request()->filled('email'))
+    <meta name="live-refresh" content="5000">
+    @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="lux-body antialiased">
     <div class="min-h-screen flex flex-col justify-center items-center py-10 px-4">
         <a href="{{ url('/') }}" class="lux-brand mb-8">{{ config('app.name') }}</a>
 
-        <div class="w-full sm:max-w-md bg-white border border-neutral-200 px-8 py-8">
+        <div data-live-root="{{ request()->path() }}" class="w-full sm:max-w-md bg-white border border-neutral-200 px-8 py-8">
             {{ $slot }}
         </div>
     </div>

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Pembayaran;
 use Illuminate\Http\Request;
 use App\Support\WhatsApp;
+use App\Models\Notifikasi;
 
 class PembayaranController extends Controller
 {
@@ -38,6 +39,18 @@ class PembayaranController extends Controller
 
         $diterima = $request->status === 'diterima';
         $nama = $pembayaran->reservasi->user->name;
+        $jumlahRp = number_format($pembayaran->jumlah, 0, ',', '.');
+$layanan = $pembayaran->reservasi->perawatan->nama;
+
+Notifikasi::kirim(
+    $pembayaran->reservasi->user,
+    $diterima ? 'Pembayaran diterima' : 'Pembayaran ditolak',
+    $diterima
+        ? "Pembayaran {$layanan} sebesar Rp {$jumlahRp} diterima. Sampai jumpa di salon!"
+        : "Bukti pembayaran {$layanan} ditolak. Silakan unggah ulang bukti yang jelas.",
+    route('pelanggan.reservasi.index', [], false),
+    $diterima ? 'success' : 'error'
+);
         $teks = $diterima
             ? "Pembayaran {$rincian} diterima."
             : "Pembayaran {$rincian} ditolak. Pelanggan dapat mengunggah ulang bukti transfer.";

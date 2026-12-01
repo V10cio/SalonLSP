@@ -21,6 +21,7 @@
         "@laravel/multiplex": "^0.4.1"
     },
     "dependencies": {
+        "@alpinejs/morph": "^3.17.6",
         "sweetalert2": "^11.26.26"
     }
 }

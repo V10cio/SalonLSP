@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Pelanggan\PembayaranController;
 use App\Http\Controllers\Pelanggan\PengumumanController;
 use App\Http\Controllers\Pelanggan\ReservasiController;
+use App\Http\Controllers\NotifikasiController;
 use App\Http\Controllers\Admin;
 use App\Models\Perawatan;
 use App\Models\Pengumuman;
@@ -30,6 +31,9 @@ Route::middleware('auth')->group(function () {
             ? redirect()->route('admin.dashboard')
             : redirect()->route('pelanggan.dashboard');
     })->name('dashboard');
+    Route::get('/notifikasi/feed', [NotifikasiController::class, 'feed'])->name('notifikasi.feed');
+    Route::post('/notifikasi/baca-semua', [NotifikasiController::class, 'bacaSemua'])->name('notifikasi.baca-semua');
+    Route::get('/notifikasi/{notifikasi}', [NotifikasiController::class, 'buka'])->whereNumber('notifikasi')->name('notifikasi.buka');
 
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [Admin\DashboardController::class, 'index'])->name('dashboard');

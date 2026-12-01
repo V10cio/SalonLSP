@@ -75,8 +75,8 @@
         </div>
 
         {{-- Lightbox bukti transfer --}}
-        <div x-show="foto" x-cloak x-transition.opacity @click="foto = null"
-             class="fixed inset-0 z-50 bg-black/85 flex flex-col items-center justify-center p-6">
+        <div x-show="foto" style="display: none;" x-transition.opacity @click="foto = null"
+     class="fixed inset-0 z-50 bg-black/85 flex flex-col items-center justify-center p-6">
             <img :src="foto" alt="Bukti transfer" class="max-h-[80vh] max-w-full border border-white/20" @click.stop>
             <a :href="foto" target="_blank" rel="noopener" class="lux-link mt-4" style="color:#e6cfa3" @click.stop>
                 Buka di tab baru

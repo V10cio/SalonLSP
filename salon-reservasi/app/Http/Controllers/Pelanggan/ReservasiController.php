@@ -8,6 +8,7 @@ use App\Models\Reservasi;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 use App\Support\WhatsApp;
+use App\Models\Notifikasi;
 
 class ReservasiController extends Controller
 {
@@ -70,6 +71,12 @@ class ReservasiController extends Controller
 
         $perawatan = Perawatan::find($data['perawatan_id']);
         $teks = "Reservasi {$perawatan->nama} pada {$tanggal} pukul {$data['jam']} berhasil dibuat. Menunggu verifikasi admin.";
+
+        Notifikasi::kirimKeAdmin(
+    'Reservasi baru',
+    auth()->user()->name." memesan {$perawatan->nama} pada {$tanggal} pukul {$data['jam']}.",
+    route('admin.reservasi.index', [], false)
+);
 
         $pesanWa = 'Halo Admin ' . config('app.name') . ",\n\n" .
             'Saya ' . auth()->user()->name . " telah membuat reservasi:\n" .

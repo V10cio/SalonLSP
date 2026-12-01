@@ -12,6 +12,7 @@ use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use App\Support\WhatsApp;
+use App\Models\Notifikasi;
 
 class RegisteredUserController extends Controller
 {
@@ -71,6 +72,12 @@ class RegisteredUserController extends Controller
             WhatsApp::keAdmin($pesanWa),
             'Kirim ke Admin via WhatsApp'
         );
+
+        Notifikasi::kirimKeAdmin(
+    'Pendaftaran akun baru',
+    "{$user->name} ({$user->email}) menunggu verifikasi.",
+    route('admin.akun.index', [], false)
+);
 
         $redirect = redirect()->route('status-pendaftaran', ['email' => $user->email]);
 

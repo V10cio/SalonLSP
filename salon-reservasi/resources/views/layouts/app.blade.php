@@ -1,8 +1,18 @@
+@php
+    $halamanLive = auth()->check() && request()->routeIs(...[
+        'admin.dashboard', 'admin.akun.index', 'admin.reservasi.index',
+        'admin.pembayaran.index', 'admin.pengumuman.index',
+        'pelanggan.dashboard', 'pelanggan.reservasi.index', 'pelanggan.pengumuman.index',
+    ]);
+@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    @if (auth()->check() && auth()->user()->role === 'admin')
-    <meta name="admin-notifikasi-url" content="{{ route('admin.notifikasi') }}">
+    @auth
+    <meta name="notifikasi-feed" content="{{ route('notifikasi.feed') }}">
+@endauth
+@if ($halamanLive)
+    <meta name="live-refresh" content="5000">
     @endif
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,7 +37,7 @@
             </header>
         @endisset
 
-        <main>{{ $slot }}</main>
+        <main data-live-root="{{ request()->path() }}">{{ $slot }}</main>
     </div>
     <x-notifikasi />
 </body>

@@ -8,6 +8,7 @@ use App\Models\Reservasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Support\WhatsApp;
+use App\Models\Notifikasi;
 
 class PembayaranController extends Controller
 {
@@ -59,6 +60,11 @@ class PembayaranController extends Controller
         }
 
         $jumlah = number_format($reservasi->perawatan->harga, 0, ',', '.');
+        Notifikasi::kirimKeAdmin(
+    'Bukti pembayaran baru',
+    auth()->user()->name." mengunggah bukti pembayaran Rp {$jumlah} untuk {$reservasi->perawatan->nama}.",
+    route('admin.pembayaran.index', [], false)
+);
         $teks = "Bukti pembayaran Rp {$jumlah} berhasil dikirim. Menunggu verifikasi admin.";
 
         $pesanWa = 'Halo Admin ' . config('app.name') . ",\n\n" .
