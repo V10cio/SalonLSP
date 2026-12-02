@@ -191,21 +191,6 @@ Catatan Windows (PowerShell): jalankan `$env:PHP_CLI_SERVER_WORKERS=4; php artis
 
 Untuk pengembangan dengan hot reload, jalankan `npm run dev` di terminal terpisah (hapus file `public/hot` sebelum kembali ke `npm run build`).
 
-## Konfigurasi Environment
-
-| Variabel | Keterangan | Contoh |
-|---|---|---|
-| `APP_NAME` | Nama aplikasi (tampil di header dan pesan) | `"Salon Cantik"` |
-| `APP_URL` | Alamat aplikasi (dipakai pada link di pesan WhatsApp) | `http://127.0.0.1:8000` |
-| `APP_DEBUG` | Isi `false` untuk demo agar halaman error kustom tampil | `false` |
-| `DB_CONNECTION` | Driver database | `mysql` |
-| `DB_HOST` / `DB_PORT` | Alamat dan port MySQL | `127.0.0.1` / `3306` |
-| `DB_DATABASE` | Nama database | `salon_reservasi` |
-| `DB_USERNAME` / `DB_PASSWORD` | Kredensial MySQL | `root` / (kosong) |
-| `ADMIN_WHATSAPP` | Nomor WhatsApp admin (tujuan tombol "Kirim via WhatsApp") | `081234567890` |
-
-Zona waktu aplikasi diatur ke `Asia/Jakarta` di `config/app.php`. Setelah mengubah `.env`, jalankan `php artisan config:clear`.
-
 ## Akun Demo
 
 | Peran | Email | Password |
