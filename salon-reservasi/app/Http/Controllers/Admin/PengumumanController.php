@@ -9,12 +9,26 @@ use Illuminate\Support\Facades\Storage;
 
 class PengumumanController extends Controller
 {
-    public function index()
-    {
-        $pengumuman = Pengumuman::latest()->get();
+   public function index(Request $request)
+{
+    $cari = trim((string) $request->query('cari'));
 
-        return view('admin.pengumuman.index', compact('pengumuman'));
+    $pengumuman = Pengumuman::query()
+        ->when($cari !== '', fn ($q) => $q->where(function ($w) use ($cari) {
+            $w->where('judul', 'like', "%{$cari}%")
+              ->orWhere('isi', 'like', "%{$cari}%");
+        }))
+        ->latest()
+        ->paginate(5)
+        ->withQueryString();
+
+    // Halaman terakhir kosong (misalnya sesudah menghapus): pindah ke halaman terakhir yang ada
+    if ($pengumuman->isEmpty() && $pengumuman->currentPage() > 1) {
+        return redirect()->route('admin.pengumuman.index', array_merge($request->query(), ['page' => $pengumuman->lastPage()]));
     }
+
+    return view('admin.pengumuman.index', compact('pengumuman', 'cari'));
+}
 
     public function create()
     {
@@ -85,8 +99,7 @@ class PengumumanController extends Controller
             return back()->with('error', "Pengumuman \"{$judul}\" gagal dihapus. Silakan coba lagi.");
         }
 
-        return redirect()->route('admin.pengumuman.index')
-            ->with('success', "Pengumuman \"{$judul}\" berhasil dihapus.");
+        return back()->with('success', "Pengumuman \"{$judul}\" berhasil dihapus.");
     }
 
     private function validasi(Request $request): array

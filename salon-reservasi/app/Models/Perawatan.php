@@ -8,7 +8,7 @@ class Perawatan extends Model
 {
     protected $table = 'perawatan';
 
-    protected $fillable = ['nama', 'deskripsi', 'harga', 'durasi_menit', 'gambar'];
+    protected $fillable = ['nama', 'kategori', 'deskripsi', 'harga', 'durasi_menit', 'gambar'];
 
     public function reservasi()
     {

@@ -1,9 +1,9 @@
 @php
     $tab = [
-        'semua' => ['Semua', $akun->count()],
-        'menunggu' => ['Menunggu', $akun->where('status_akun', 'menunggu')->count()],
-        'diterima' => ['Diterima', $akun->where('status_akun', 'diterima')->count()],
-        'ditolak' => ['Ditolak', $akun->where('status_akun', 'ditolak')->count()],
+        'semua' => ['Semua', $hitung->sum()],
+        'menunggu' => ['Menunggu', $hitung['menunggu'] ?? 0],
+        'diterima' => ['Diterima', $hitung['diterima'] ?? 0],
+        'ditolak' => ['Ditolak', $hitung['ditolak'] ?? 0],
     ];
 @endphp
 
@@ -12,17 +12,42 @@
         <h2>Verifikasi Akun Pelanggan</h2>
     </x-slot>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" x-data="{ filter: 'semua', cari: '' }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
-            <x-filter-status :tabs="$tab" />
-            <input type="search" x-model="cari" placeholder="Cari nama atau email..."
-                   class="w-full md:w-72 border-neutral-300 text-sm">
+            {{-- Tab filter status (server-side) --}}
+            <div class="flex flex-wrap gap-2">
+                @foreach ($tab as $kunci => [$label, $jumlah])
+                    @php
+                        $aktif = ($status ?? 'semua') === $kunci;
+                        $param = array_filter([
+                            'status' => $kunci === 'semua' ? null : $kunci,
+                            'cari' => $cari ?: null,
+                        ]);
+                    @endphp
+                    <a href="{{ route('admin.akun.index', $param) }}"
+                       class="px-4 py-2 border text-[11px] uppercase tracking-[.18em] transition {{ $aktif ? 'bg-black text-white border-black' : 'bg-white text-neutral-600 border-neutral-300 hover:border-black' }}">
+                        {{ $label }} <span class="opacity-60">({{ $jumlah }})</span>
+                    </a>
+                @endforeach
+            </div>
+
+            {{-- Pencarian (server-side) --}}
+            <form method="GET" action="{{ route('admin.akun.index') }}" data-live-skip
+                  class="flex w-full md:w-96 gap-2">
+                @if ($status)
+                    <input type="hidden" name="status" value="{{ $status }}">
+                @endif
+                <input type="search" name="cari" value="{{ $cari }}" placeholder="Cari nama atau email..."
+                       class="flex-1 border-neutral-300 text-sm">
+                <button type="submit" class="lux-btn lux-btn-sm">Cari</button>
+            </form>
         </div>
 
         <div class="bg-white border border-neutral-200 overflow-x-auto">
             <table class="min-w-full text-sm">
                 <thead class="text-left">
                     <tr>
+                        <th class="px-6 py-3">No</th>
                         <th class="px-6 py-3">Pelanggan</th>
                         <th class="px-6 py-3">No. HP</th>
                         <th class="px-6 py-3">Terdaftar</th>
@@ -32,9 +57,8 @@
                 </thead>
                 <tbody>
                     @forelse ($akun as $a)
-                        <tr class="border-t border-neutral-100"
-                            data-cari="{{ \Illuminate\Support\Str::lower($a->name.' '.$a->email) }}"
-                            x-show="(filter === 'semua' || filter === '{{ $a->status_akun }}') && $el.dataset.cari.includes(cari.toLowerCase())">
+                        <tr class="border-t border-neutral-100">
+                            <td class="px-6 py-4 text-neutral-500">{{ $akun->firstItem() + $loop->index }}</td>
                             <td class="px-6 py-4">
                                 <div class="flex items-center gap-3">
                                     <span class="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center lux-serif text-lg shrink-0">
@@ -60,11 +84,25 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-6 py-12 text-center text-neutral-500">Belum ada pelanggan terdaftar.</td>
+                            <td colspan="6" class="px-6 py-12 text-center text-neutral-500">
+                                @if ($status || $cari)
+                                    Tidak ada data yang cocok dengan filter atau pencarian.
+                                    <a class="underline" href="{{ route('admin.akun.index') }}">Hapus filter</a>
+                                @else
+                                    Belum ada pelanggan terdaftar.
+                                @endif
+                            </td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
+
+        {{-- Pagination (5 data per halaman) --}}
+        {{ $akun->links('vendor.pagination.lux') }}
+
+        @if (! $akun->hasPages() && $akun->total() > 0)
+            <p class="text-xs text-neutral-500 mt-6">Menampilkan semua {{ $akun->total() }} data.</p>
+        @endif
     </div>
 </x-app-layout>

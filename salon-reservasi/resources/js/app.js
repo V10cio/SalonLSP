@@ -288,7 +288,12 @@ const segarkanHalaman = async () => {
     htmlTerakhir = html;
 
     try {
-        window.Alpine.morph(akar, baru.outerHTML);
+        window.Alpine.morph(akar, baru.outerHTML, {
+    updating(el, toEl, childrenOnly, skip) {
+        // elemen bertanda data-live-skip (misalnya form pencarian) tidak disentuh
+        if (el.hasAttribute && el.hasAttribute('data-live-skip')) skip();
+    },
+});
     } catch (e) {
         console.error('Gagal memperbarui halaman otomatis:', e);
     }

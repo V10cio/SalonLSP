@@ -12,11 +12,14 @@
             </div>
         @else
             @php
-                $utama = $pengumuman->first();
-                $lainnya = $pengumuman->skip(1);
+                $koleksi = $pengumuman->getCollection();
+                // Pengumuman besar hanya di halaman 1; halaman berikutnya semuanya kartu
+                $utama = $pengumuman->currentPage() === 1 ? $koleksi->first() : null;
+                $lainnya = $utama ? $koleksi->skip(1) : $koleksi;
             @endphp
 
             {{-- Pengumuman terbaru --}}
+            @if ($utama)
             <article class="lux-card grid md:grid-cols-2 bg-white border border-neutral-200 mb-8">
                 <div class="lux-card-img bg-neutral-100 min-h-[260px]">
                     @if ($utama->gambar)
@@ -41,6 +44,9 @@
                     @endif
                 </div>
             </article>
+            @endif
+
+            {{-- Navigasi halaman --}}
 
             {{-- Pengumuman lainnya --}}
             @if ($lainnya->count())

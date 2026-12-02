@@ -30,14 +30,6 @@ class DatabaseSeeder extends Seeder
             'status_akun' => 'diterima',
         ]);
 
-        $perawatan = [
-            ['Potong Rambut', 'Potong dan styling rambut.', 50000, 45],
-            ['Creambath', 'Perawatan rambut dan pijat kepala.', 90000, 60],
-            ['Facial', 'Pembersihan dan perawatan wajah.', 150000, 75],
-            ['Manicure & Pedicure', 'Perawatan kuku tangan dan kaki.', 120000, 60],
-            ['Hair Coloring', 'Pewarnaan rambut profesional.', 350000, 120],
-        ];
-
         foreach ($perawatan as [$nama, $deskripsi, $harga, $durasi]) {
             Perawatan::create([
                 'nama' => $nama,

@@ -9,15 +9,37 @@ use App\Support\WhatsApp;
 
 class AkunController extends Controller
 {
-    public function index()
-    {
-        $akun = User::where('role', 'pelanggan')
-            ->orderByRaw("FIELD(status_akun, 'menunggu', 'diterima', 'ditolak')")
-            ->latest()
-            ->get();
+    public function index(Request $request)
+{
+    $status = in_array($request->query('status'), ['menunggu', 'diterima', 'ditolak'])
+        ? $request->query('status')
+        : null;
+    $cari = trim((string) $request->query('cari'));
 
-        return view('admin.akun.index', compact('akun'));
+    $akun = User::where('role', 'pelanggan')
+        ->when($status, fn ($q) => $q->where('status_akun', $status))
+        ->when($cari !== '', fn ($q) => $q->where(function ($w) use ($cari) {
+            $w->where('name', 'like', "%{$cari}%")
+              ->orWhere('email', 'like', "%{$cari}%");
+        }))
+        ->orderByRaw("FIELD(status_akun, 'menunggu', 'diterima', 'ditolak')")
+        ->latest()
+        ->paginate(5)
+        ->withQueryString();
+
+    // Halaman terakhir kosong (misalnya setelah data diproses): arahkan ke halaman terakhir yang ada
+    if ($akun->isEmpty() && $akun->currentPage() > 1) {
+        return redirect()->route('admin.akun.index', array_merge($request->query(), ['page' => $akun->lastPage()]));
     }
+
+    // Jumlah per status untuk tab (tidak terpengaruh pencarian dan halaman)
+    $hitung = User::where('role', 'pelanggan')
+        ->selectRaw('status_akun, count(*) as jumlah')
+        ->groupBy('status_akun')
+        ->pluck('jumlah', 'status_akun');
+
+    return view('admin.akun.index', compact('akun', 'hitung', 'status', 'cari'));
+}
 
     public function update(Request $request, User $user)
     {

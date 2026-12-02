@@ -6,15 +6,19 @@
         </div>
     </x-slot>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" x-data="{ cari: '' }">
-        <div class="mb-6 flex justify-end">
-            <input type="search" x-model="cari" placeholder="Cari judul..." class="w-full md:w-72 border-neutral-300 text-sm">
-        </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <form method="GET" action="{{ route('admin.pengumuman.index') }}" data-live-skip
+              class="mb-6 flex w-full md:w-96 md:ml-auto gap-2">
+            <input type="search" name="cari" value="{{ $cari }}" placeholder="Cari judul atau isi..."
+                   class="flex-1 border-neutral-300 text-sm">
+            <button type="submit" class="lux-btn lux-btn-sm">Cari</button>
+        </form>
 
         <div class="bg-white border border-neutral-200 overflow-x-auto">
             <table class="min-w-full text-sm">
                 <thead class="text-left">
                     <tr>
+                        <th class="px-6 py-3">No</th>
                         <th class="px-6 py-3">Pengumuman</th>
                         <th class="px-6 py-3">Media</th>
                         <th class="px-6 py-3">Dibuat</th>
@@ -23,9 +27,8 @@
                 </thead>
                 <tbody>
                     @forelse ($pengumuman as $p)
-                        <tr class="border-t border-neutral-100"
-                            data-cari="{{ \Illuminate\Support\Str::lower($p->judul) }}"
-                            x-show="$el.dataset.cari.includes(cari.toLowerCase())">
+                        <tr class="border-t border-neutral-100">
+                            <td class="px-6 py-4 text-neutral-500">{{ $pengumuman->firstItem() + $loop->index }}</td>
                             <td class="px-6 py-4">
                                 <div class="flex items-center gap-4">
                                     @if ($p->gambar)
@@ -63,14 +66,22 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="px-6 py-12 text-center text-neutral-500">
-                                Belum ada pengumuman.
-                                <a class="underline" href="{{ route('admin.pengumuman.create') }}">Tambah pengumuman pertama</a>.
+                            <td colspan="5" class="px-6 py-12 text-center text-neutral-500">
+                                @if ($cari)
+                                    Tidak ada pengumuman yang cocok dengan pencarian.
+                                    <a class="underline" href="{{ route('admin.pengumuman.index') }}">Hapus pencarian</a>
+                                @else
+                                    Belum ada pengumuman.
+                                    <a class="underline" href="{{ route('admin.pengumuman.create') }}">Tambah pengumuman pertama</a>.
+                                @endif
                             </td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
+
+        {{-- Pagination (5 data per halaman) --}}
+        {{ $pengumuman->links('vendor.pagination.lux') }}
     </div>
 </x-app-layout>
